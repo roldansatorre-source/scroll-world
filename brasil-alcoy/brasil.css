@@ -111,3 +111,22 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
   .btn--primary:hover { background: color-mix(in oklab, var(--action) 82%, black); }
   .ground-brand .btn--primary:hover { background: color-mix(in oklab, var(--action) 88%, var(--bg)); }
 }
+
+/* ---- Photo-led page (compact place page) ---- */
+/* every rule on the page is ink: the carta's rows and the menu del dia's rows */
+.rows > li { border-bottom-color: var(--p-ink); }
+[data-peek] .rows__name { font: 500 var(--t-body)/1.5 var(--font-text); }
+[data-peek] .rows > li p { margin: 2px 0 0; color: var(--muted); }
+[data-peek] .rows > li.is-on .rows__name { color: var(--ink); }
+/* the menu del dia: its price set in the display face, as large as the sign was */
+.menu-del-dia__price { margin: 0; font: var(--display-weight) clamp(56px, 6vw, 96px)/1 var(--font-display); letter-spacing: -0.03em; color: var(--ink); }
+.menu-del-dia__text .section-head { margin-bottom: var(--s-6); }
+/* photographs: square corners, one warm grade so stand-ins from different cameras sit together */
+.hero__bg, .pl-photo img, .frame__img { filter: saturate(.92) contrast(1.03); }
+@media (hover: hover) and (pointer: fine) {
+  .pl-photo { overflow: hidden; }
+  .pl-photo img { transition: transform .6s cubic-bezier(.23, 1, .32, 1); }
+  .pl-photo:hover img { transform: scale(1.02); }
+}
+@media (prefers-reduced-motion: reduce) { .pl-photo img { transition: none; } }
+.credits { color: var(--muted); }
