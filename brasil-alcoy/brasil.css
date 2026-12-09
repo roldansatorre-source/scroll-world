@@ -1,0 +1,113 @@
+/* Restaurante Brasil: page CSS only (taste-skill system.md: what sits inside a visual and the kit lacks).
+   World: the waiter's comanda pad. Stone-grey paper, oxblood printer's ink. */
+
+/* fix-layout-shift: metric-matched fallbacks, so the swap to the dealt faces moves nothing
+   (widths and ascent/descent measured against the loaded faces at 100px) */
+@font-face { font-family: "EB Garamond Fallback"; src: local("Times New Roman"), local("Liberation Serif"); size-adjust: 94.3%; ascent-override: 107.1%; descent-override: 31.8%; line-gap-override: 0%; }
+@font-face { font-family: "Jost Fallback"; src: local("Arial"), local("Liberation Sans"); size-adjust: 95.65%; ascent-override: 111.9%; descent-override: 39.7%; line-gap-override: 0%; }
+:root { --font-display: "EB Garamond", "EB Garamond Fallback", Georgia, serif; --font-text: "Jost", "Jost Fallback", system-ui, sans-serif; }
+
+/* Browser surfaces carry the palette (impeccable craft floor) */
+::selection { background: var(--p-ink); color: var(--p-bg); }
+html { caret-color: var(--p-ink); accent-color: var(--p-ink); scrollbar-color: color-mix(in oklab, var(--p-ink) 55%, var(--p-bg)) var(--p-bg); }
+.rows__value, .hours dd, .visit__address, .footer__address { font-variant-numeric: tabular-nums lining-nums; }
+a { text-underline-offset: .18em; text-decoration-thickness: 1px; }
+
+/* mobile-native: the OS never re-scales the text on rotate, the page is a light page for the browser's own controls */
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; color-scheme: light; }
+/* mobile-native: no grey tap flash, no long-press text selection on controls, no double-tap zoom delay */
+a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+.btn, .nav__toggle { -webkit-user-select: none; user-select: none; }
+
+/* EB Garamond has old-style figures by default: the phone number reads as one even line */
+.hero__phone, .t-lead { font-variant-numeric: lining-nums; }
+
+/* The hero is the pad's printed header: one oxblood band, the number under the button */
+.hero__phone { margin-top: var(--s-4); font: 400 var(--t-lead)/1.5 var(--font-text); }
+.hero__phone a { color: var(--ink); text-decoration: underline; }
+
+/* The order lines: a comanda group above the three visit columns */
+.comanda { margin-bottom: var(--s-7); max-width: 588px; }
+.comanda .t-label { margin-bottom: var(--s-3); }
+.visit--cols .t-label { margin: 0; }
+/* the address draws its underline on hover: a scaled pseudo-element, so only transform animates (animation-performance) */
+.visit__address a { position: relative; color: inherit; text-decoration: none; }
+.visit__address a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .25s cubic-bezier(.23, 1, .32, 1); }
+@media (hover: hover) and (pointer: fine) { .visit__address a:hover::after { transform: scaleX(1); } }
+.visit__address a:focus-visible::after { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .visit__address a::after { transition: none; } }
+
+/* The name as the shop sign at the band's foot: the page's one type moment (taste-skill "name"),
+   chosen in prototypes over a plain band and over the dishes docked at the foot */
+.hero__sign { margin: 0; font: var(--display-weight) min(24vw, 296px)/1.22 var(--font-display); letter-spacing: -0.04em; color: var(--ink); }
+
+/* The statement is display text, not an h2-sized line */
+#restaurante .mo-wh__text { font-size: clamp(34px, 3.6vw + 20px, 72px); line-height: 1.12; max-width: 20ch; }
+
+/* Tablet: the one section stays one screen; the three visit columns stay across (sections.md, short page) */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #visit .visit__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* The toaster (ask-sonner's model, no React on this page): bottom centre, enters from below,
+   dismisses the way it came (gestures), CSS transitions only so a drag can catch it mid-flight */
+.toaster { position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom)); z-index: 20; width: min(100% - 32px, 380px); transform: translateX(-50%); pointer-events: none; }
+.toast { pointer-events: auto; display: flex; align-items: center; gap: var(--s-4); padding: 14px 16px; background: var(--p-ink); color: var(--p-bg);
+  font: 400 15px/1.4 var(--font-text); box-shadow: 0 8px 24px -8px rgb(40 0 4 / .35), 0 2px 6px rgb(40 0 4 / .12); border-radius: 2px;
+  transform: translateY(calc(100% + 32px)); opacity: 0; touch-action: none; cursor: grab;
+  transition: transform .4s cubic-bezier(.23, 1, .32, 1), opacity .4s cubic-bezier(.23, 1, .32, 1); }
+.toast[data-state="open"] { transform: translateY(var(--drag, 0px)); opacity: 1; }
+.toast[data-dragging] { transition: none; cursor: grabbing; }
+.toast p { margin: 0; flex: 1; }
+.toast a { color: inherit; font-weight: 500; white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) {
+  .toast { transform: none; transition: opacity .2s linear; }
+  .toast[data-state="open"] { transform: none; }
+}
+
+/* Fix round 1 */
+.hero__phone a, .visit__address a[data-call] { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 1023px) { .comanda { max-width: none; } }
+/* On a phone the number is in the hero and the action bar: the visit block keeps address and hours */
+@media (max-width: 639px) { .visit__col--call { display: none; } }
+/* break-ui: a range never breaks inside itself (non-breaking spaces in the markup), but a long day can wrap */
+.hours dd { min-width: 0; overflow-wrap: anywhere; }
+.rows__name { min-width: 0; overflow-wrap: anywhere; }
+.rows__value { flex-shrink: 0; white-space: nowrap; }
+/* break-ui: an empty carta hides its label instead of leaving it alone */
+.comanda:has(.rows:empty) { display: none; }
+@media (max-width: 639px) { .hero__sign { font-size: 44vw; } }
+/* the statement keeps its display face before (or without) the moment's own stylesheet */
+#restaurante .mo-wh__text { font-family: var(--font-display); font-weight: var(--display-weight); letter-spacing: var(--display-tracking); }
+#restaurante .mo-wh__text strong { font-weight: inherit; font-style: italic; }
+
+/* Fix round (impeccable finish review) */
+/* the order lines are ruled in the pad's own ink, not a grey hairline */
+.comanda .rows > li { border-bottom-color: var(--p-ink); }
+/* the pad's printed fields, Día · Hora · Comensales, each on an ink rule to be filled on the phone */
+.pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); margin: var(--s-8) 0 0; }
+.pad > div { display: flex; align-items: baseline; gap: var(--s-3); }
+.pad dt { font: 400 var(--t-body, 17px)/1.4 var(--font-text); color: var(--p-ink); white-space: nowrap; }
+.pad dd { margin: 0; flex: 1 1 auto; align-self: stretch; border-bottom: 1px solid var(--p-ink); transform: translateY(-0.3em); }
+@media (max-width: 639px) {
+  .pad { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); margin: var(--s-5) 0; }
+  /* order slip reads: "y dinos:" -> the fields -> the button */
+  .closing__cta { display: flex; flex-direction: column; }
+  .closing__cta .section-head--split { display: contents; }
+  .closing__cta .section-head--split > div { order: 1; }
+  .closing__cta .pad { order: 2; }
+  .closing__cta .section-head--split > .btn { order: 3; }
+}
+/* one arrow on the page: the drawn one, never a text glyph */
+.link--svg::after { content: none !important; }
+.link--svg { display: inline-flex; align-items: center; gap: 6px; }
+.link--svg .m-arrow { width: 12px; height: 12px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s cubic-bezier(.23, 1, .32, 1); }
+@media (hover: hover) and (pointer: fine) { .link--svg:hover .m-arrow { transform: translateX(3px); } }
+@media (prefers-reduced-motion: reduce) { .link--svg .m-arrow { transition: none; } }
+/* assumed hours and prices say so, once, in plain words */
+.visit__note { margin: var(--s-5) 0 0; color: var(--muted); }
+/* on paper the kit mixes the fill toward an identical ink; step it toward black so hover is visible */
+@media (hover: hover) and (pointer: fine) {
+  .btn--primary:hover { background: color-mix(in oklab, var(--action) 82%, black); }
+  .ground-brand .btn--primary:hover { background: color-mix(in oklab, var(--action) 88%, var(--bg)); }
+}

@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-09T12:51:48+00:00",
+  "title": "Design System: Restaurante Brasil",
+  "extensions": {
+    "colorMeta": {
+      "oxblood-ink": {
+        "role": "primary",
+        "displayName": "Oxblood Ink",
+        "canonical": "#7d0c14",
+        "tonalRamp": [
+          "oklch(15% 0.059 22)",
+          "oklch(26% 0.081 22)",
+          "oklch(37% 0.103 22)",
+          "oklch(48% 0.126 22)",
+          "oklch(59% 0.132 22)",
+          "oklch(70% 0.109 22)",
+          "oklch(82% 0.085 22)",
+          "oklch(95% 0.059 22)"
+        ]
+      },
+      "stone-paper": {
+        "role": "neutral",
+        "displayName": "Stone Paper",
+        "canonical": "#e2e2e2",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(37% 0 0)",
+          "oklch(48% 0 0)",
+          "oklch(59% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(82% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "stone-carbon": {
+        "role": "neutral",
+        "displayName": "Stone Carbon",
+        "canonical": "#d6d6d6",
+        "tonalRamp": [
+          "oklch(15% 0 0)",
+          "oklch(26% 0 0)",
+          "oklch(37% 0 0)",
+          "oklch(48% 0 0)",
+          "oklch(59% 0 0)",
+          "oklch(70% 0 0)",
+          "oklch(82% 0 0)",
+          "oklch(95% 0 0)"
+        ]
+      },
+      "faded-ink": {
+        "role": "neutral",
+        "displayName": "Faded Ink",
+        "canonical": "#7a4a4e",
+        "tonalRamp": [
+          "oklch(15% 0.025 12)",
+          "oklch(26% 0.035 12)",
+          "oklch(37% 0.044 12)",
+          "oklch(48% 0.054 12)",
+          "oklch(59% 0.057 12)",
+          "oklch(70% 0.047 12)",
+          "oklch(82% 0.036 12)",
+          "oklch(95% 0.025 12)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Shop Sign",
+        "purpose": "The name 'Brasil' at the hero band's foot; once per page; 44vw on a phone."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "The hero h1 on the oxblood band."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "The one display paragraph that inks itself word by word; strong word italic."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Section h2s."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "h3s, e.g. the footer's Horario."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "The line under a heading; 18px below 1024."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "row-name": {
+        "displayName": "Row Name",
+        "purpose": "Dish names in order rows; button labels."
+      },
+      "price": {
+        "displayName": "Till Figures",
+        "purpose": "Prices, hours, phone and address: tabular lining figures."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Group labels and the pad's field names, sentence case."
+      },
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "The nav's text logo beside the ring mark (22px default, 26px split, 20px phone)."
+      }
+    },
+    "shadows": [
+      {
+        "name": "toast-lift",
+        "value": "0 8px 24px -8px rgb(40 0 4 / .35), 0 2px 6px rgb(40 0 4 / .12)",
+        "purpose": "The transient desktop toast only; everything else is flat."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.2, .8, .2, 1)",
+        "purpose": "The kit's one UI ease-out, 180ms, for button fills and borders."
+      },
+      {
+        "name": "press",
+        "value": "translateY(1px) scale(.985), 90ms",
+        "purpose": "Buttons press like a stamp."
+      },
+      {
+        "name": "ease-draw",
+        "value": "cubic-bezier(.23, 1, .32, 1)",
+        "purpose": "Underline draw and arrow nudge (250ms), toast enter/exit (400ms); transform only."
+      },
+      {
+        "name": "word-highlight",
+        "value": "scroll-linked",
+        "purpose": "The statement inks itself word by word on scroll; strong word 'longanizas'."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "transitions off; toast fades 200ms linear",
+        "purpose": "prefers-reduced-motion."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "narrow-phone",
+        "value": "480px"
+      },
+      {
+        "name": "tablet",
+        "value": "640px"
+      },
+      {
+        "name": "desktop",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one filled action: Reservar mesa (tel:).",
+      "html": "<a class=\"ds-btn-primary\" href=\"#\">Reservar mesa<svg class=\"ds-arrow\" viewBox=\"0 0 12 12\" aria-hidden=\"true\"><path d=\"M1 6h8M4.5 2.5 8 6l-3.5 3.5\"/></svg></a>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 24px;border-radius:2px;background:#7d0c14;color:#e2e2e2;font:500 16px/1 \"Jost\",system-ui,sans-serif;text-decoration:none;transition:transform 90ms cubic-bezier(.2,.8,.2,1)}.ds-btn-primary:focus-visible{outline:2px solid #7d0c14;outline-offset:2px}.ds-btn-primary:active{transform:translateY(1px) scale(.985)}.ds-arrow{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}"
+    },
+    {
+      "name": "Primary Button on Band",
+      "kind": "button",
+      "refersTo": "button-primary-on-band",
+      "description": "The inverted primary on the oxblood hero band.",
+      "html": "<div class=\"ds-band\"><a class=\"ds-btn-inv\" href=\"#\">Reservar mesa</a></div>",
+      "css": ".ds-band{background:#7d0c14;padding:24px}.ds-btn-inv{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:2px;background:#e2e2e2;color:#7d0c14;font:500 16px/1 \"Jost\",system-ui,sans-serif;text-decoration:none;transition:background-color 180ms cubic-bezier(.2,.8,.2,1)}.ds-btn-inv:hover{background:color-mix(in oklab,#e2e2e2 88%,#7d0c14)}.ds-btn-inv:focus-visible{outline:2px solid #e2e2e2;outline-offset:2px}.ds-btn-inv:active{transform:translateY(1px) scale(.985)}"
+    },
+    {
+      "name": "Secondary Link Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Text link at button height; phone action bar only.",
+      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Cómo llegar</a>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;height:48px;padding:0 8px;color:#7d0c14;font:500 16px/1 \"Jost\",system-ui,sans-serif;text-decoration:underline;text-underline-offset:4px;text-decoration-color:color-mix(in oklab,#7d0c14 20%,transparent);transition:text-decoration-color 180ms}.ds-btn-secondary:hover,.ds-btn-secondary:focus-visible{text-decoration-color:currentColor}"
+    },
+    {
+      "name": "Order Rows",
+      "kind": "custom",
+      "refersTo": "order-row",
+      "description": "The comanda lines: dish left, tabular price right, each closed by a 1px ink rule. At most 4 in 'Lo que más se pide'.",
+      "html": "<div class=\"ds-comanda\"><p class=\"ds-label\">Lo que más se pide</p><ul class=\"ds-rows\"><li><span>Bocadillo de longanizas</span><span class=\"ds-price\">4,90 €</span></li><li><span>Croquetas, ración</span><span class=\"ds-price\">7,40 €</span></li><li><span>Bacalao rebozado</span><span class=\"ds-price\">9,60 €</span></li></ul></div>",
+      "css": ".ds-comanda{max-width:588px;color:#7d0c14;font:400 16px/1.55 \"Jost\",system-ui,sans-serif}.ds-label{margin:0 0 12px;font-size:13px;font-weight:500;line-height:1.4;letter-spacing:.01em}.ds-rows{list-style:none;margin:0;padding:0}.ds-rows>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;padding:16px 0;border-bottom:1px solid #7d0c14}.ds-rows>li:first-child{padding-top:0}.ds-rows>li>span:first-child{font-weight:500;min-width:0;overflow-wrap:anywhere}.ds-price{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}"
+    },
+    {
+      "name": "Hours List",
+      "kind": "custom",
+      "refersTo": "order-row",
+      "description": "Day and range in tabular figures; ranges use non-breaking spaces.",
+      "html": "<dl class=\"ds-hours\"><dt>Lunes a viernes</dt><dd>7:30&nbsp;a&nbsp;16:30</dd><dt>Sábado</dt><dd>8:30&nbsp;a&nbsp;16:30</dd><dt>Domingo</dt><dd>Cerrado</dd></dl>",
+      "css": ".ds-hours{display:grid;grid-template-columns:auto 1fr;gap:8px 24px;margin:0;color:#7d0c14;font:400 16px/1.55 \"Jost\",system-ui,sans-serif;font-variant-numeric:tabular-nums lining-nums}.ds-hours dd{margin:0;min-width:0;overflow-wrap:anywhere}"
+    },
+    {
+      "name": "Pad Fields",
+      "kind": "custom",
+      "refersTo": "pad-field",
+      "description": "The closing slip's printed fields Día · Hora · Comensales on ink rules.",
+      "html": "<dl class=\"ds-pad\"><div><dt>Día</dt><dd></dd></div><div><dt>Hora</dt><dd></dd></div><div><dt>Comensales</dt><dd></dd></div></dl>",
+      "css": ".ds-pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:0}.ds-pad>div{display:flex;flex-direction:column;gap:32px}.ds-pad dt{font:500 13px/1.2 \"Jost\",system-ui,sans-serif;color:#7a4a4e}.ds-pad dd{margin:0;height:0;border-bottom:1px solid #7d0c14}"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Fixed split header: links left, wordmark with ring mark centred, filled button right.",
+      "html": "<header class=\"ds-nav\"><nav class=\"ds-nav__links\"><a href=\"#\">Carta</a><a href=\"#\">Horario</a><a href=\"#\">Dirección</a></nav><a class=\"ds-nav__logo\" href=\"#\"><svg width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"#7d0c14\" fill-rule=\"evenodd\" d=\"M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 5.5a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9z\"/></svg>Brasil</a><a class=\"ds-nav__btn\" href=\"#\">Reservar mesa</a></header>",
+      "css": ".ds-nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px;padding:0 24px;background:#e2e2e2;color:#7d0c14;border-bottom:1px solid color-mix(in oklab,#7d0c14 11%,transparent)}.ds-nav__links{display:flex;gap:24px;font:400 15px/1 \"Jost\",system-ui,sans-serif}.ds-nav__links a{color:inherit;text-decoration:none}.ds-nav__links a:hover{text-decoration:underline;text-underline-offset:.18em}.ds-nav__logo{display:inline-flex;align-items:center;gap:8px;font:500 26px/1 \"EB Garamond\",Georgia,serif;letter-spacing:-.02em;color:inherit;text-decoration:none}.ds-nav__btn{justify-self:end;display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:2px;background:#7d0c14;color:#e2e2e2;font:500 16px/1 \"Jost\",system-ui,sans-serif;text-decoration:none}.ds-nav a:focus-visible{outline:2px solid #7d0c14;outline-offset:2px}"
+    },
+    {
+      "name": "Toast",
+      "kind": "custom",
+      "refersTo": "toast",
+      "description": "Desktop confirmation after a tel: click copies the number.",
+      "html": "<div class=\"ds-toast\"><p>Teléfono copiado 965 52 54 55 para reservar.</p><a href=\"#\">Llamar</a></div>",
+      "css": ".ds-toast{display:flex;align-items:center;gap:16px;width:min(100% - 32px,380px);padding:14px 16px;background:#7d0c14;color:#e2e2e2;border-radius:2px;font:400 15px/1.4 \"Jost\",system-ui,sans-serif;box-shadow:0 8px 24px -8px rgb(40 0 4 / .35),0 2px 6px rgb(40 0 4 / .12)}.ds-toast p{margin:0;flex:1}.ds-toast a{color:inherit;font-weight:500;white-space:nowrap}.ds-toast a:focus-visible{outline:2px solid #e2e2e2;outline-offset:2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Comanda Pad",
+    "overview": "The site is the waiter's order pad: stone-grey paper with every word, rule and heading printed in one oxblood ink. One solid oxblood band at the top is the pad's printed header. Below it the content is written on lines: ruled order rows close with a 1px ink rule, prices are right-aligned in tabular figures like a till, and the closing section prints the pad's own blank fields (Día, Hora, Comensales) for the reservation the visitor makes by phone.\n\nIt is a one-ink system. There is no second hue, no photograph, no card and no gradient; hierarchy comes from the two faces (printed EB Garamond headings, written Jost lines), from size, and from the single inversion of the band. The page is short and dense: a band, one display statement, one visit section, and a closing slip. The restaurant's name set huge at the foot of the band is the one type moment.\n\nCorners are square or nearly so (2px buttons, 0 on everything else). Depth is flat; the only lifted object is the transient toast. Motion is quiet: the statement inks itself word by word on scroll, links draw their rule on hover, buttons press.",
+    "keyCharacteristics": [
+      "One ink (oxblood #7d0c14) on one paper (stone #e2e2e2); the band is the only inversion.",
+      "Printed serif headings at weight 400, written sans lines.",
+      "Ruled order rows with right-aligned tabular prices, never cards.",
+      "Square geometry: 2px buttons, 0 radius elsewhere, 1px ink rules.",
+      "Every price and hour is assumed (`data-assumed`) until the restaurant confirms it."
+    ],
+    "rules": [
+      {
+        "name": "The One Ink Rule",
+        "body": "Nothing on the page is a hue other than oxblood. A new surface adds no accent, no status color, no tinted card; emphasis comes from size, face, weight or the band's inversion.",
+        "section": "colors"
+      },
+      {
+        "name": "The Ink-Ruled Line Rule",
+        "body": "Order rows and pad fields close with a rule in the full ink (1px #7d0c14), not the kit's grey hairline. A pad line is printed, not faint.",
+        "section": "colors"
+      },
+      {
+        "name": "The Printed Heading Rule",
+        "body": "Every heading and the statement are EB Garamond at weight 400 with -0.012em tracking. No bold serif; emphasis inside a heading is italic.",
+        "section": "typography"
+      },
+      {
+        "name": "The Till Figures Rule",
+        "body": "Prices, hours, the phone number and the address set `tabular-nums lining-nums`. A figure never shifts width and never drops below the baseline.",
+        "section": "typography"
+      },
+      {
+        "name": "The Phone Within Reach Rule",
+        "body": "The tel: link is never more than one tap away: in the nav, under the hero h1, in the reservations column, in the closing slip, and in the phone action bar. On a desktop pointer the click copies the number and confirms with a toast.",
+        "section": "layout"
+      },
+      {
+        "name": "The Flat Pad Rule",
+        "body": "Nothing that stays on the page casts a shadow. Separation is a rule, a gap, or the band's inversion.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Four Dishes Rule",
+        "body": "\"Lo que más se pide\" holds at most 4 dishes. Eight rows overflow the one-screen visit section at 1440; a longer carta belongs on its own surface.",
+        "section": "content"
+      },
+      {
+        "name": "The Unbroken Range Rule",
+        "body": "Every hour range is written with non-breaking spaces (\"7:30&nbsp;a&nbsp;16:30\"), so it never splits across lines; only a long day name may wrap.",
+        "section": "content"
+      },
+      {
+        "name": "The Till Column Rule",
+        "body": "Prices are right-aligned, tabular, and never wrap, at every width (the build overrides the kit's narrow-phone wrap for this).",
+        "section": "content"
+      },
+      {
+        "name": "The Empty Carta Rule",
+        "body": "A carta with no rows hides entirely, label included; a lone label is never left on the page.",
+        "section": "content"
+      },
+      {
+        "name": "The Assumed Data Rule",
+        "body": "Every price and hour carries `data-assumed` until the restaurant confirms it, and the visit block says once, in plain words, that they are approximate.",
+        "section": "content"
+      }
+    ],
+    "dos": [
+      "Do print every word and rule in Oxblood Ink (#7d0c14) on Stone Paper (#e2e2e2); invert only on the hero band.",
+      "Do set headings and the statement in EB Garamond 400; set rows, prices, hours, labels and buttons in Jost.",
+      "Do list dishes, prices and hours as ruled rows closed by a 1px oxblood rule, prices right-aligned in tabular figures.",
+      "Do keep corners at 2px on buttons and the toast, 0 everywhere else.",
+      "Do keep the tel: link one tap away on every surface.",
+      "Do cap \"Lo que más se pide\" at 4 dishes and write hour ranges with non-breaking spaces.",
+      "Do mark every unconfirmed price and hour `data-assumed`."
+    ],
+    "donts": [
+      "Don't add a second hue, a tinted surface or a status color; the system is one ink.",
+      "Don't put dishes in cards or a card grid; the menu is ruled lines.",
+      "Don't add a dark hero photograph or a stock dish photograph; there are no photographs of the restaurant yet.",
+      "Don't bold a serif heading; emphasis inside display text is italic.",
+      "Don't cast shadows on anything that stays on the page.",
+      "Don't let a price wrap or a range break inside itself.",
+      "Don't use a text-glyph arrow; use the drawn arrow."
+    ]
+  }
+}

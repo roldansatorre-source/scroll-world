@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>break-ui: Restaurante Brasil</title>
+<style>
+  html, body { margin: 0; height: 100%; }
+  iframe { border: 0; width: 100%; height: 100%; display: block; }
+  .seg { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 9; display: flex; gap: 2px; padding: 3px; background: #ddd; border-radius: 999px; font: 13px/1 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+  .seg button { border: 0; background: transparent; padding: 8px 12px; border-radius: 999px; cursor: pointer; color: #333; font: inherit; }
+  .seg button[aria-pressed="true"] { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.15); }
+</style>
+</head>
+<body>
+<iframe id="page" src="../index.html" title="Restaurante Brasil"></iframe>
+<div class="seg" role="group" aria-label="Datos">
+  <button data-k="demo">Demo data</button><button data-k="worst">Worst case</button><button data-k="empty">Empty</button><button data-k="one">One</button><button data-k="zoom">Worst + 200%</button>
+</div>
+<script>
+// Fixtures for every value the page renders: dishes and prices, address, hours, phone.
+const FIX = {
+  worst: {
+    dishes: [
+      ['Bajoques farcides amb tomaca, ceba i carn de la Serra de Mariola', '1.249,90 €'],
+      ['Olleta alcoyana', '0,50 €'],
+      ['Pericana', '12 €'],
+      ['Bocadillo de longanizas con habas, ajos tiernos y huevo frito (doble)', '14,80 €'],
+      ['Ració de croquetes casolanes de pollastre i pernil', '7,40 €'],
+      ['Bacalao', '9,60 €'],
+      ['Arròs al forn', '18,00 €'],
+      ['Flan', '3 €'],
+    ],
+    address: 'Avinguda del Poeta Joan Gil-Albert i Simón, 3, entresòl, local 2<br>03804 Alcoi / Alcoy, l’Alcoià, Alacant',
+    hours: [['Lunes', '7:30 a 16:30 y 20:00 a 23:30'], ['Martes', '7:30 a 16:30'], ['Miércoles a viernes', '7:30 a 16:30'], ['Sábado', '8:30 a 16:30'], ['Domingo', 'Cerrado'], ['Festivos de Moros y Cristianos', 'Consultar']],
+  },
+  empty: { dishes: [], address: '—', hours: [] },
+  one: { dishes: [['Bocadillo de longanizas', '4,90 €']], address: 'Avenida Juan Gil-Albert, 3', hours: [['Lunes a domingo', '7:30 a 16:30']] },
+};
+const frame = document.getElementById('page');
+let base = null;
+function apply(k) {
+  const d = frame.contentDocument;
+  if (!base) base = { rows: d.querySelector('#carta .rows').innerHTML, addr: d.querySelector('#direccion .visit__address a').innerHTML, hours: [...d.querySelectorAll('dl.hours')].map(x => x.innerHTML) };
+  d.documentElement.style.fontSize = k === 'zoom' ? '200%' : '';
+  const f = FIX[k === 'zoom' ? 'worst' : k];
+  if (!f) { d.querySelector('#carta .rows').innerHTML = base.rows; d.querySelector('#direccion .visit__address a').innerHTML = base.addr; d.querySelectorAll('dl.hours').forEach((x, i) => (x.innerHTML = base.hours[i])); return; }
+  d.querySelector('#carta .rows').innerHTML = f.dishes.map(([n, p]) => `<li><span class="rows__name">${n}</span><span class="rows__value">${p}</span></li>`).join('');
+  d.querySelector('#direccion .visit__address a').innerHTML = f.address;
+  d.querySelectorAll('dl.hours').forEach(x => (x.innerHTML = f.hours.map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')));
+}
+const btns = [...document.querySelectorAll('.seg button')];
+function set(k) { btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.k === k)); const u = new URL(location); u.searchParams.set('data', k); history.replaceState(null, '', u); if (frame.contentDocument?.readyState === 'complete') apply(k); }
+btns.forEach(b => b.addEventListener('click', () => set(b.dataset.k)));
+const start = new URLSearchParams(location.search).get('data') || 'demo';
+frame.addEventListener('load', () => set(start));
+</script>
+</body>
+</html>

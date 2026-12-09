@@ -1,0 +1,20 @@
+{
+  "palettes": [
+    "oxblood-grey"
+  ],
+  "types": [
+    "garamond"
+  ],
+  "dealt": [
+    "garamond",
+    "figtree",
+    "outfit"
+  ],
+  "moments": [
+    {
+      "id": "word-highlight",
+      "at": "2026-12-09T12:15:17.145Z",
+      "seed": "1d5495d9"
+    }
+  ]
+}
