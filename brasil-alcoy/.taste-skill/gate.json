@@ -1,16 +1,34 @@
 {
- "start": "2026-12-09T12:51:07.043Z",
- "round": 0,
+ "start": "2026-12-09T13:35:53.808Z",
+ "round": 3,
  "idle": 0,
  "errors": 0,
- "status": "pass",
+ "status": "open",
  "history": [
   {
-   "at": "2026-12-09T12:52:16.820Z",
+   "at": "2026-12-09T13:37:26.818Z",
    "mode": "manual",
-   "status": "pass",
-   "fails": 0,
-   "round": 0,
+   "status": "fail",
+   "fails": 11,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-09T13:39:37.880Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 4,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-09T13:41:27.982Z",
+   "mode": "manual",
+   "status": "open",
+   "fails": 1,
+   "round": 3,
    "reused": false,
    "stopHookActive": false
   }
@@ -24,14 +42,34 @@
   "category": "restaurante de cocina mediterránea y alcoyana",
   "primary": "Reservar mesa",
   "rounds": 3,
-  "start": "2026-12-09T12:51:07.043Z",
+  "start": "2026-12-09T13:35:53.808Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "fp": "a978a2753e100f1a",
+ "roundKey": "60386d94b03a2c5a:955f572d",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "60386d94b03a2c5a",
  "page": "index.html",
  "found": {
   "fails": [
+   {
+    "check": "off-grid",
+    "where": "div.closing__cta.close--word > dl.pad > div:nth-of-type(3) > dt \"Comensales\"",
+    "msg": "left edge at 936px, 21px off a common edge of its section at 915px (3 elements, like dd:nth-of-type(1))",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "div.closing__cta.close--word > dl.pad > div:nth-of-type(3) > dt \"Comensales\""
+    ]
+   },
    {
     "check": "street-number",
     "where": "div#direccion > address.visit__address \"Avenida Juan Gil-Albert, 3\"",
@@ -67,7 +105,7 @@
    {
     "check": "phone-number",
     "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"tel:+34965525455\"",
-    "msg": "a tel: link calls a number in a real dialable format: \"tel:+34965525455\"; a visitor can dial it and reach a stranger (and 5 more like it: div.hero-text.hero__in > div > div.btn-row > a.btn.btn--primary, div.hero-text.hero__in > div > p.hero__phone > a, div.visit__cols > div.visit__col.visit__col--call > p.visit__address > a, ...)",
+    "msg": "a tel: link calls a number in a real dialable format: \"tel:+34965525455\"; a visitor can dial it and reach a stranger (and 4 more like it: div.hero-text > div.hero__text > div.btn-row > a.btn.btn--primary, div#direccion > p.visit__address > a, div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary, ...)",
     "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
     "widths": [
      1440
@@ -81,27 +119,38 @@
     ]
    },
    {
-    "check": "hero-lines",
-    "where": "section.hero h1",
-    "msg": "the check fills the h1 to 54 characters (this hero's maxChars in heroes.json), not the page's own: it takes 3 lines at 1440, 2 at most",
-    "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+    "check": "one-heading",
+    "where": "h2#menu-h \"Menú del día\"",
+    "msg": "headings of two sections show whole on one screen at 4 of 91 scroll positions (4.4%; at scroll 2900, 2950, 3000, 3050px), here with \"se\": at most 3% on a desktop (SR-5)",
+    "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
     "widths": [
      1440
     ],
-    "from": "layout",
+    "from": "consistency",
     "ids": [
-     "hero-lines"
+     "one-heading"
     ],
     "wheres": [
-     "section.hero h1"
+     "h2#menu-h \"Menú del día\""
     ]
    }
   ],
   "warns": [
    {
+    "check": "scroll-reveal",
+    "where": "section#restaurante > div.wrap > p.mo-wh__text \"En el Brasil se almuerza bocadillo de lo\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "copy-headings",
-    "where": "h2#visit-h \"Carta, horario y dirección\"",
-    "msg": "\"Carta, horario y dirección\" names no product, part, place or section (the one brand line a page may have)",
+    "where": "h2#carta-h \"La carta: lo que más se pide\"",
+    "msg": "\"La carta: lo que más se pide\" names no product, part, place or section (the one brand line a page may have)",
     "fix": "name the thing in every heading: the product, a part, the place or a section noun",
     "widths": [
      1440
@@ -119,6 +168,26 @@
     "from": "consistency"
    },
    {
+    "check": "section-gaps",
+    "where": "section#menu / footer#contact",
+    "msg": "190px between these sections, -36% against the median 297px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-credit",
+    "where": "(the page text)",
+    "msg": "1 library source (wikimedia): the page credits wikimedia; confirm each shows the client's own product, place or people",
+    "fix": "confirm the library photograph shows the client's own product, place or people; otherwise replace it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "nav-labels",
     "where": "header.nav.nav--split > div.wrap.nav__bar > a.nav__logo \"Brasil\"",
     "msg": "\"Brasil\" opens a section headed \"Restaurante mediterráneo en Alcoi\"",
@@ -129,10 +198,10 @@
     "from": "consistency"
    },
    {
-    "check": "empty-area",
-    "where": "footer#contact \"Reserva tu mesa en el Brasil\"",
-    "msg": "36% of the section is empty: 256px of empty rows between its content, in its 720px of rows (WARN over 35%, FAIL over 50%)",
-    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
+    "check": "nav-current",
+    "where": "header.nav.nav--split",
+    "msg": "the nav stays on screen with 3 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
     "widths": [
      1440
     ],
@@ -160,8 +229,8 @@
    },
    {
     "check": "assumed",
-    "where": "div#carta > ul.rows > li:nth-of-type(1) > span.rows__value:nth-of-type(2) \"4,90 €\"",
-    "msg": "5 facts marked as assumed, for the report: \"4,90 €\", \"7,40 €\", \"9,60 €\", \"Lunes a viernes 7:30 a 16:30 Sábado 8:30 a 16:30 Domingo Cer\", \"Lunes a viernes 7:30 a 16:30 Sábado 8:30 a 16:30 Domingo Cer\"",
+    "where": "div#horario > dl.hours \"Lunes a sábado 9:00 a 18:00 Jueves a sáb\"",
+    "msg": "3 facts marked as assumed, for the report: \"Lunes a sábado 9:00 a 18:00 Jueves a sábado, noche 20:00 a 2\", \"11 €\", \"Lunes a sábado 9:00 a 18:00 Jueves a sábado, noche 20:00 a 2\"",
     "fix": "list each assumed fact in the report for the client to confirm, or take it from the brief",
     "widths": [
      1440
@@ -169,20 +238,30 @@
     "from": "consistency"
    },
    {
-    "check": "one-heading",
-    "where": "div.wrap > p.mo-wh__text > span.mo-w:nth-of-type(1) > span.mo-i \"En\"",
-    "msg": "headings of two sections show whole on one screen at 10 of 55 scroll positions (18.2%; at scroll 250, 300, 350, 1100px), here with \"Brasil\": at most 3% on a desktop (it is in a scroll scene: told as a WARN) (SR-5)",
-    "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
+    "check": "cta",
+    "where": "section#carta \"La carta: lo que más se pide\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
     "widths": [
-     1440
+     390
     ],
     "from": "consistency"
    },
    {
-    "check": "flush",
-    "where": "section.hero.hero--statement > div.wrap > div.hero-text.hero__in > p.hero__sign \"Brasil\"",
-    "msg": "its last line sits 17px above the lower edge of section.hero.hero--statement, where the ground changes to section#restaurante",
-    "fix": "give the section its padding at the edge where the ground changes (the closing call keeps a clear gap above the footer)",
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--place / section#visit",
+    "msg": "119px between these sections, -43% against the median 207px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "proximity",
+    "where": "section#visit > div.wrap.grid > figure.pl-photo.pl-photo--end \"Horario y dirección del restaurante Aven\"",
+    "msg": "stacked at this width, the visual starts 14px under the text and buttons above it (\"Horario y dirección del restau\"): it reads glued to them (and 1 more like it: \"Menú del día 11 € Primer\")",
+    "fix": "give the stacked split the section's own gap between text and visual (40px or more on a phone)",
     "widths": [
      390
     ],
@@ -191,12 +270,46 @@
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 66,
+   "consistency": 89,
    "layout": 3
   }
  },
- "open": [],
+ "open": [
+  {
+   "check": "one-heading",
+   "where": "h2#menu-h \"Menú del día\"",
+   "msg": "headings of two sections show whole on one screen at 4 of 91 scroll positions (4.4%; at scroll 2900, 2950, 3000, 3050px), here with \"se\": at most 3% on a desktop (SR-5)",
+   "fix": "make the sections one screen tall so their headings sit a screen apart and two never share one",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "one-heading"
+   ],
+   "wheres": [
+    "h2#menu-h \"Menú del día\""
+   ]
+  }
+ ],
  "waived": [
+  {
+   "check": "off-grid",
+   "where": "div.closing__cta.close--word > dl.pad > div:nth-of-type(3) > dt \"Comensales\"",
+   "msg": "left edge at 936px, 21px off a common edge of its section at 915px (3 elements, like dd:nth-of-type(1))",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "div.closing__cta.close--word > dl.pad > div:nth-of-type(3) > dt \"Comensales\""
+   ],
+   "reason": "the pad's three fields split the wrap in equal thirds on the 24px gutter (x 120, 528, 936); 915 is not a column line of this page"
+  },
   {
    "check": "street-number",
    "where": "div#direccion > address.visit__address \"Avenida Juan Gil-Albert, 3\"",
@@ -234,7 +347,7 @@
   {
    "check": "phone-number",
    "where": "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"tel:+34965525455\"",
-   "msg": "a tel: link calls a number in a real dialable format: \"tel:+34965525455\"; a visitor can dial it and reach a stranger (and 5 more like it: div.hero-text.hero__in > div > div.btn-row > a.btn.btn--primary, div.hero-text.hero__in > div > p.hero__phone > a, div.visit__cols > div.visit__col.visit__col--call > p.visit__address > a, ...)",
+   "msg": "a tel: link calls a number in a real dialable format: \"tel:+34965525455\"; a visitor can dial it and reach a stranger (and 4 more like it: div.hero-text > div.hero__text > div.btn-row > a.btn.btn--primary, div#direccion > p.visit__address > a, div.wrap > div.closing__cta.close--word > div.section-head--split > a.btn.btn--primary, ...)",
    "fix": "drop the number and its tel: link (a \"Request a call\" form may stand in), unless the brief gives the number",
    "widths": [
     1440
@@ -247,25 +360,9 @@
     "header.nav.nav--split > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"tel:+34965525455\""
    ],
    "reason": "the client (user) approved publishing the restaurant's own public phone 965 52 54 55; reserving by phone is the main action"
-  },
-  {
-   "check": "hero-lines",
-   "where": "section.hero h1",
-   "msg": "the check fills the h1 to 54 characters (this hero's maxChars in heroes.json), not the page's own: it takes 3 lines at 1440, 2 at most",
-   "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
-   "widths": [
-    1440
-   ],
-   "from": "layout",
-   "ids": [
-    "hero-lines"
-   ],
-   "wheres": [
-    "section.hero h1"
-   ],
-   "reason": "the h1 is final, 33 characters, and takes 2 lines at every width; the stress fill to 54 characters is not this page's copy"
   }
  ],
- "warnCount": 9,
- "at": "2026-12-09T12:52:16.820Z"
+ "warnCount": 13,
+ "at": "2026-12-09T13:41:27.982Z",
+ "openTold": true
 }

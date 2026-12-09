@@ -42,11 +42,11 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 .hero__sign { margin: 0; font: var(--display-weight) min(24vw, 296px)/1.22 var(--font-display); letter-spacing: -0.04em; color: var(--ink); }
 
 /* The statement is display text, not an h2-sized line */
-#restaurante .mo-wh__text { font-size: clamp(34px, 3.6vw + 20px, 72px); line-height: 1.12; max-width: 20ch; }
+#restaurante .mo-wh__text { font-size: clamp(34px, 2.6vw + 16px, 52px); line-height: 1.14; max-width: 26ch; }
 
-/* Tablet: the one section stays one screen; the three visit columns stay across (sections.md, short page) */
+/* Tablet: the visit stays one screen; its side rows go (the phone is above them) */
 @media (min-width: 640px) and (max-width: 1023px) {
-  #visit .visit__cols { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #visit .visit__rows { display: none; }
 }
 
 /* The toaster (ask-sonner's model, no React on this page): bottom centre, enters from below,
@@ -85,7 +85,7 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 /* the order lines are ruled in the pad's own ink, not a grey hairline */
 .comanda .rows > li { border-bottom-color: var(--p-ink); }
 /* the pad's printed fields, Día · Hora · Comensales, each on an ink rule to be filled on the phone */
-.pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5); margin: var(--s-8) 0 0; }
+.pad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: var(--s-8) 0 0; }
 .pad > div { display: flex; align-items: baseline; gap: var(--s-3); }
 .pad dt { font: 400 var(--t-body, 17px)/1.4 var(--font-text); color: var(--p-ink); white-space: nowrap; }
 .pad dd { margin: 0; flex: 1 1 auto; align-self: stretch; border-bottom: 1px solid var(--p-ink); transform: translateY(-0.3em); }
@@ -130,3 +130,37 @@ a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation
 }
 @media (prefers-reduced-motion: reduce) { .pl-photo img { transition: none; } }
 .credits { color: var(--muted); }
+/* the visit card: hours get the wider column and never break inside a range */
+#visit .visit--card .visit__cols { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
+#visit .hours { grid-template-columns: auto auto; column-gap: var(--s-5); }
+#visit .hours dd { white-space: nowrap; text-align: right; }
+.menu-del-dia .section-head .menu-del-dia__price { margin: var(--s-3) 0 0; font: var(--display-weight) clamp(28px, 3.4vw, 48px)/1.1 var(--font-display); letter-spacing: -0.03em; color: var(--ink); max-width: none; }
+
+/* in the card, the address sits above the hours: each gets the card's whole width */
+@media (max-width: 1023px) { #visit .visit__cols { grid-template-columns: minmax(0, 1fr); row-gap: var(--s-6); } }
+#visit .hours { grid-template-columns: minmax(0, 1fr) auto; }
+/* stacked, the carta's five rows and its photograph take two screens, never spilling into the statement */
+#carta { --hm: 2; }
+@media (max-width: 1023px) { #carta .grid.fill > .frame--fill { flex: none; height: auto; aspect-ratio: 4 / 5; min-height: 0; } }
+
+/* phones: each section stays one screen. The visit drops its two side rows (the phone is above them),
+   the menu del dia's photograph is a 4:3, and the closing's pad fields sit closer */
+@media (max-width: 639px) {
+  #visit .visit__rows { display: none; }
+  #menu .pl-photo { --pl-r: 1.5 !important; }
+  #visit .pl-photo { --pl-r: 1.6 !important; }
+  /* the week is on the visit screen; the close keeps the address and the way there */
+  .closing__links .grid > .start-7 { display: none; }
+  #menu .rows > li { min-height: 40px; }
+  .pad { gap: var(--s-3); margin: var(--s-4) 0; }
+}
+@media (min-width: 640px) and (max-width: 1023px) {
+  #visit .pl-photo, #menu .pl-photo { --pl-r: 1.7778 !important; }
+}
+/* tablets: the carta keeps its rows beside the photograph, one screen */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #carta [data-peek] { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; }
+  #carta .grid.fill > .frame--fill { aspect-ratio: auto; height: auto; min-height: 0; align-self: stretch; }
+  #visit .hours { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+  #visit .hours dt, #visit .hours dd { margin: 0; }
+}

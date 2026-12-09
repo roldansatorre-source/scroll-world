@@ -1,13 +1,13 @@
 <!doctype html>
-<html lang="es" data-type="place" data-page-mode="short" data-radius="soft" data-buttons="block" data-motion>
+<html lang="es" data-type="place" data-radius="soft" data-buttons="block" data-motion>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Restaurante Brasil: cocina mediterránea en Alcoi</title>
-<meta name="description" content="Almuerzos, comidas y cocina mediterránea en la avenida Juan Gil-Albert de Alcoi. Reserva mesa por teléfono en el 965 52 54 55.">
+<meta name="description" content="Almuerzos, marisco a la plancha y menú del día en la avenida Juan Gil-Albert de Alcoi. Reserva mesa en el 965 52 54 55.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Restaurante Brasil, en la avenida Juan Gil-Albert de Alcoi">
-<meta property="og:description" content="Bocadillo de longanizas, croquetas y bacalao rebozado. Reserva mesa en el 965 52 54 55.">
+<meta property="og:description" content="Almuerzos, marisco a la plancha y menú del día. Reserva mesa en el 965 52 54 55.">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#e2e2e2">
@@ -45,12 +45,10 @@
 <link rel="stylesheet" href="brasil.css">
 </head>
 <body>
-<!-- type: place (short page: no photographs of the restaurant yet)
-     deal: hero statement on .ground-brand (place, no photograph), nav nav-split (re-dealt from nav-cards: no photographs for its cards),
-     close close-word head row without the name (re-dealt from close-photo: no photograph), footer footer-visit, rhythm space (short page),
-     buttons block, mark ring; offer composition, place composition, type moment and rooms layout: not used (short page)
-     palette oxblood-grey (stone ground, oxblood printer's ink), type garamond (EB Garamond / Jost)
-     moments: word-highlight in #restaurante -->
+<!-- type: place (compact page: stand-in photographs from Wikimedia Commons until the restaurant's own)
+     deal: hero place (photograph), visit card beside a photograph, the carta as a peek-list (the place's moment),
+     word-highlight statement, menu del dia beside a 4:5 photograph, close-word with the pad's fields, footer footer-visit,
+     buttons block, mark ring, palette oxblood-grey (stone ground, oxblood printer's ink), type garamond (EB Garamond / Jost) -->
 
 <header class="nav nav--split">
   <div class="wrap nav__bar">
@@ -58,9 +56,9 @@
     <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span>Brasil</a>
     <nav class="nav__links" aria-label="Principal">
       <div class="nav__item"><a class="nav__link" href="#carta">Carta</a></div>
-      <div class="nav__item"><a class="nav__link" href="#horario">Horario</a></div>
-      <div class="nav__item"><a class="nav__link" href="#direccion">Dirección</a></div>
-    </nav>
+      <div class="nav__item"><a class="nav__link" href="#menu">Menú del día</a></div>
+      <div class="nav__item"><a class="nav__link" href="#visit">Horario</a></div>
+          </nav>
     <div class="nav__actions">
       <a class="btn btn--primary" href="tel:+34965525455" data-call>Reservar mesa</a>
     </div>
@@ -71,55 +69,87 @@
 </header>
 
 <main id="top">
-  <section class="hero hero--statement ground-brand" data-enter aria-labelledby="hero-h">
-    <div class="wrap"><div class="hero-text hero__in">
-      <div>
+  <section class="hero hero--place" data-enter aria-labelledby="hero-h">
+    <img class="hero__bg" data-phone-fill src="assets/img/photo-f10224938-1200.webp" alt="Plato de croquetas caseras sobre la barra de acero, con un cuchillo de mesa" style="--ly-pos: 50% 55%" fetchpriority="high">
+    <div class="wrap"><div class="hero-text">
+      <div class="hero__text">
         <h1 id="hero-h">Restaurante mediterráneo en Alcoi</h1>
-        <p class="hero__lead">En la avenida Juan Gil-Albert: almuerzos, comidas, croquetas y bacalao rebozado.</p>
+        <p class="hero__lead">Almuerzos desde las 9:00, marisco a la plancha y menú del día. Lunes a sábado.</p>
         <div class="btn-row"><a class="btn btn--primary" href="tel:+34965525455" data-call>Reservar mesa<svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a></div>
-        <p class="hero__phone"><a href="tel:+34965525455" data-call>965 52 54 55</a></p>
       </div>
-      <p class="hero__sign" data-enter-media aria-hidden="true">Brasil</p>
     </div></div>
+  </section>
+
+  <section class="section" id="visit" data-place="visit" aria-labelledby="visit-h">
+    <div class="wrap grid grid--top">
+      <div class="visit span-6">
+        <div class="visit__head"><h2 id="visit-h">Horario y dirección del Brasil</h2></div>
+        <div class="visit__cols">
+          <div class="visit__col stack-4" id="direccion">
+            <address class="visit__address"><a href="https://www.openstreetmap.org/search?query=Avenida%20Juan%20Gil-Albert%203%20Alcoi">Avenida Juan Gil-Albert, 3<br>03804 Alcoi, Alicante</a></address>
+            <p class="visit__address"><a href="tel:+34965525455" data-call>965 52 54 55</a></p>
+          </div>
+          <div class="visit__col" id="horario">
+            <dl class="hours" data-tz="Europe/Madrid" data-assumed><dt data-days="mon-sat">Lunes a sábado</dt><dd>9:00&nbsp;a&nbsp;18:00</dd><dt data-days="thu-sat">Jueves a&nbsp;sábado, noche</dt><dd>20:00&nbsp;a&nbsp;24:00</dd><dt data-days="sun">Domingo</dt><dd>Cerrado</dd></dl>
+          </div>
+        </div>
+        <ul class="visit__rows">
+          <li><span>Reservas</span><span>Por teléfono; el local se llena a mediodía</span></li>
+          <li><span>Pago</span><span>Efectivo o tarjeta</span></li>
+        </ul>
+        <p class="visit__note">Horario orientativo: confírmalo al llamar.</p>
+      </div>
+      <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: 1"><img src="assets/img/photo-f123036711-1200.webp" alt="Tapa de aceitunas verdes en un cuenco junto a un vaso de vino tinto" loading="lazy" decoding="async"></figure>
+    </div>
+  </section>
+
+  <section class="section" id="carta" aria-labelledby="carta-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="carta-h">Lo que más se pide en el Brasil</h2>
+        <p>Elige un plato para verlo. Los del día, en la vitrina.</p>
+      </div>
+      <div class="grid grid--top fill" data-peek>
+        <ul class="rows span-6">
+          <li data-peek-to="bocadillo" tabindex="0"><span class="rows__name">Bocadillo de longanizas</span><p>El almuerzo de la casa, desde las 9 de la mañana.</p><span class="rows__value">Almuerzo</span></li>
+          <li data-peek-to="croquetas" tabindex="0"><span class="rows__name">Croquetas caseras</span><p>Para compartir en la barra o de entrante.</p><span class="rows__value">Ración</span></li>
+          <li data-peek-to="sepia" tabindex="0"><span class="rows__name">Sepia a la plancha</span><p>Con ajo, perejil y patatas.</p><span class="rows__value">Plancha</span></li>
+          <li data-peek-to="almejas" tabindex="0"><span class="rows__name">Almejas a la marinera</span><p>En su salsa, con pan para mojar.</p><span class="rows__value">Ración</span></li>
+          <li data-peek-to="tarta" tabindex="0"><span class="rows__name">Tarta de queso</span><p>El postre que más se repite.</p><span class="rows__value">Postre</span></li>
+        </ul>
+        <div class="frame frame--photo frame--fill span-6 start-7">
+          <img class="frame__img" data-peek-for="bocadillo" src="assets/img/photo-f126006211-1200.webp" alt="Longanizas cocinadas en su salsa de tomate" loading="lazy">
+          <img class="frame__img" data-peek-for="croquetas" src="assets/img/photo-f175183021-1200.webp" alt="Dos croquetas doradas en un plato blanco" loading="lazy" hidden>
+          <img class="frame__img" data-peek-for="sepia" src="assets/img/photo-f156859875-1200.webp" alt="Sepia a la plancha con ajo y perejil y patatas fritas" loading="lazy" hidden>
+          <img class="frame__img" data-peek-for="almejas" src="assets/img/photo-f28632338-1200.webp" alt="Fuente de almejas a la marinera sobre la barra" loading="lazy" hidden>
+          <img class="frame__img" data-peek-for="tarta" src="assets/img/photo-f154580459-1200.webp" alt="Porción de tarta de queso con nata y frutos rojos" loading="lazy" hidden>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section class="section statement" id="restaurante" data-moment="word-highlight" aria-label="El restaurante">
     <div class="wrap">
-      <p class="mo-wh__text">En el Brasil se&nbsp;almuerza bocadillo de&nbsp;<strong>longanizas</strong>, se&nbsp;comparten croquetas y&nbsp;bacalao rebozado y&nbsp;se&nbsp;viene a&nbsp;comer con toda la&nbsp;familia. Se&nbsp;paga en efectivo o&nbsp;con tarjeta.</p>
+      <p class="mo-wh__text">En el Brasil se&nbsp;almuerza bocadillo de&nbsp;<strong>longanizas</strong>, se&nbsp;pide el marisco a&nbsp;la&nbsp;plancha y&nbsp;se&nbsp;viene a&nbsp;comer con toda la&nbsp;familia.</p>
     </div>
   </section>
 
-  <section class="section" id="visit" data-place="visit" style="--h: 1" aria-labelledby="visit-h">
-    <div class="wrap">
-      <div class="section-head">
-        <h2 id="visit-h">Carta, horario y dirección</h2>
-        <p>La carta completa y los platos del día, en la mesa o por teléfono.</p>
-      </div>
-      <div class="comanda" id="carta">
-        <p class="t-label">Lo que más se pide</p>
-        <ul class="rows">
-          <li><span class="rows__name">Bocadillo de longanizas</span><span class="rows__value" data-assumed>4,90 €</span></li>
-          <li><span class="rows__name">Croquetas, ración</span><span class="rows__value" data-assumed>7,40 €</span></li>
-          <li><span class="rows__name">Bacalao rebozado</span><span class="rows__value" data-assumed>9,60 €</span></li>
-        </ul>
-      </div>
-      <div class="visit visit--cols">
-        <div class="visit__cols">
-          <div class="visit__col stack-4" id="direccion">
-            <p class="t-label">Dirección</p>
-            <address class="visit__address"><a href="https://www.openstreetmap.org/search?query=Avenida%20Juan%20Gil-Albert%203%20Alcoi">Avenida Juan Gil-Albert, 3<br>03804 Alcoi, Alicante</a></address>
-          </div>
-          <div class="visit__col stack-4" id="horario">
-            <p class="t-label">Horario</p>
-            <dl class="hours" data-tz="Europe/Madrid" data-assumed><dt data-days="mon-fri">Lunes a viernes</dt><dd>7:30&nbsp;a&nbsp;16:30</dd><dt data-days="sat">Sábado</dt><dd>8:30&nbsp;a&nbsp;16:30</dd><dt data-days="sun">Domingo</dt><dd>Cerrado</dd></dl>
-          </div>
-          <div class="visit__col visit__col--call stack-4">
-            <p class="t-label">Reservas</p>
-            <p class="visit__address"><a href="tel:+34965525455" data-call>965 52 54 55</a></p>
-          </div>
+  <section class="section" id="menu" aria-labelledby="menu-h">
+    <div class="wrap grid grid--top menu-del-dia">
+      <div class="span-6 menu-del-dia__text">
+        <div class="section-head">
+          <h2 id="menu-h">Menú del día</h2>
+          <p class="menu-del-dia__price"><span data-assumed>11&nbsp;€</span></p>
         </div>
-        <p class="visit__note">Horario y precios orientativos: confírmalos al llamar.</p>
+        <ul class="rows">
+          <li><span class="rows__name">Primer plato</span><span class="rows__value">a elegir</span></li>
+          <li><span class="rows__name">Segundo plato</span><span class="rows__value">a elegir</span></li>
+          <li><span class="rows__name">Ensalada para compartir</span><span class="rows__value">incluida</span></li>
+          <li><span class="rows__name">Bebida y postre</span><span class="rows__value">incluidos</span></li>
+        </ul>
+        <p class="visit__note">Precio orientativo: pregúntalo al reservar.</p>
       </div>
+      <figure class="pl-photo pl-photo--end span-6 start-7" style="--pl-r: .8"><img src="assets/img/photo-f78502330-1200.webp" alt="Sepia a la plancha con ajo y perejil, patatas y verduras salteadas" loading="lazy" decoding="async"></figure>
     </div>
   </section>
 </main>
@@ -141,12 +171,13 @@
         </div>
         <div class="span-6 start-7 stack-4">
           <h3>Horario</h3>
-          <dl class="hours" data-tz="Europe/Madrid" data-assumed><dt data-days="mon-fri">Lunes a viernes</dt><dd>7:30&nbsp;a&nbsp;16:30</dd><dt data-days="sat">Sábado</dt><dd>8:30&nbsp;a&nbsp;16:30</dd><dt data-days="sun">Domingo</dt><dd>Cerrado</dd></dl>
+          <dl class="hours" data-tz="Europe/Madrid" data-assumed><dt data-days="mon-sat">Lunes a sábado</dt><dd>9:00&nbsp;a&nbsp;18:00</dd><dt data-days="thu-sat">Jueves a&nbsp;sábado, noche</dt><dd>20:00&nbsp;a&nbsp;24:00</dd><dt data-days="sun">Domingo</dt><dd>Cerrado</dd></dl>
         </div>
       </div>
       <div class="footer__legal">
         <span>&copy; 2026 Restaurante Brasil</span>
         <a href="privacidad.html">Privacidad</a>
+        <a class="credits" href="creditos.html">Fotografías: Wikimedia Commons (CC BY, CC BY-SA)</a>
       </div>
     </div>
   </div>
